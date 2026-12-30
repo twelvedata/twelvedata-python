@@ -325,10 +325,10 @@ while True:
 ```
 
 Parameters accepted by the `.websocket()` object:
-* **symbols** list of symbols to subscribe
+* **symbols** a single symbol (e.g. `"BTC/USD"`) or a list of symbols to subscribe to
 * **on_event** function that invokes when event from server is received
 * **logger** instance of logger, otherwise set to default
-* **max_queue_size** maximum size of queue, default `12000`
+* **max_queue_size** maximum number of events waiting for `on_event`, default `12000`. When the queue is full, new events are dropped until space is available.
 * **log_level** accepts `debug` or `info`, otherwise not set
 
 Applicable methods on `.websocket()` object:
