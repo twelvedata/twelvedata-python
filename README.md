@@ -141,7 +141,8 @@ This Python library supports all indicators implemented by Twelve Data. Full lis
 
 * Technical indicators are part of `TDClient.time_series()` object.
 * It shares the universal format `TDClient.time_series().with_{Technical Indicator Name}`, e.g. `.with_bbands()`, `.with_percent_b()`, `.with_macd()`
-* Set `symbol` and `interval` on `TDClient.time_series()`. Chained indicators inherit both values. Pass indicator settings to the corresponding method, e.g. `.with_bbands(time_period=20, sd=2, ma_type="EMA")`. See the [API documentation](https://twelvedata.com/docs) for the available settings.
+* Set `symbol` and `interval` on `TDClient.time_series()`, not on the indicator. Indicators inherit them, along with shared parameters such as `exchange`, `outputsize` and `timezone`.
+* Pass indicator settings as keyword arguments, e.g. `.with_bbands(series_type="close", time_period=20, sd=2, ma_type="EMA")`. Omitted settings use their default values. See the [API documentation](https://twelvedata.com/docs) for the available settings.
 * Indicators may be used in arbitrary order and conjugated, e.g. `TDClient.time_series().with_aroon().with_adx().with_ema()`
 * By default, technical indicator will output with OHLC values. If you do not need OHLC, specify `TDClient.time_series().without_ohlc()`
 
